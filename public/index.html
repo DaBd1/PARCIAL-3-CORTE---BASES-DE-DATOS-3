@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App (Parcial DB 3)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div id="app-container">
+        
+        <aside id="sidebar-nav">
+            <nav>
+                <button onclick="fetchTodos(null)">📂 Todas las Tareas</button>
+                <button onclick="fetchTodos({ priority: 'high' })">⭐ Importante</button>
+                <button onclick="fetchTodos({ completed: 'false' })">🗓️ Pendientes</button>
+                <button onclick="fetchTodos({ completed: 'true' })">✅ Completadas</button>
+            </nav>
+        </aside>
+
+        <main id="main-content">
+            <h1>Mi Día / Tareas Pendientes</h1>
+
+            <section id="create-todo">
+                <h2>+ Añadir Nueva Tarea</h2>
+                <form id="todo-form">
+                    <input type="text" id="title" placeholder="Título (Obligatorio)" required>
+                    <textarea id="description" placeholder="Descripción (Opcional)"></textarea>
+                    <select id="priority">
+                        <option value="low">Baja</option>
+                        <option value="medium">Media</option>
+                        <option value="high">Alta</option>
+                    </select>
+                    <input type="text" id="tags" placeholder="Etiquetas (separadas por coma)">
+                    <input type="date" id="dueDate">
+                    <button type="submit">Guardar Tarea</button>
+                </form>
+            </section>
+
+            <hr>
+
+            <section id="todo-list-container">
+                <h2>Lista de Tareas Pendientes</h2>
+                <div id="todos-list">
+                    <p>Cargando tareas...</p>
+                    </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
